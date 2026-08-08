@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhishGuard AI – Cyber Phishing Detection System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="brand">
+        <span class="shield-icon">🛡️</span>
+        <div>
+          <h1>PhishGuard <span class="badge">AI</span></h1>
+          <p class="tagline">Detect. Understand. Stay Safe.</p>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <button class="nav-btn active" onclick="switchTab('dashboard')">Dashboard</button>
+        <button class="nav-btn" onclick="switchTab('url-scanner')">🔗 Scan URL</button>
+        <button class="nav-btn" onclick="switchTab('msg-scanner')">💬 Scan Message</button>
+        <button class="nav-btn" onclick="switchTab('history')">📜 History</button>
+        <button class="nav-btn" onclick="switchTab('tips')">💡 Security Tips</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- SECTION 1: DASHBOARD -->
+    <section id="tab-dashboard" class="tab-content active">
+      <div class="hero-card">
+        <h2>Intelligent Phishing & Threat Analyzer</h2>
+        <p>Rule-based heuristic engine analyzing web links and communication messages for credential harvesting, urgent manipulation, and fake domains.</p>
+        <div class="preset-bar">
+          <span class="preset-label">⚡ Quick Demo Presets for Presentation:</span>
+          <button class="btn btn-preset safe" onclick="loadPreset('safe-url')">Test Safe URL</button>
+          <button class="btn btn-preset warning" onclick="loadPreset('suspicious-url')">Test Suspicious URL</button>
+          <button class="btn btn-preset danger" onclick="loadPreset('phishing-msg')">Test Phishing Message</button>
+        </div>
+      </div>
+
+      <!-- Key Metrics -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">🔗</div>
+          <div class="stat-info">
+            <h3 id="stat-urls">0</h3>
+            <p>URLs Scanned</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">💬</div>
+          <div class="stat-info">
+            <h3 id="stat-msgs">0</h3>
+            <p>Messages Scanned</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon alert">⚠️</div>
+          <div class="stat-info">
+            <h3 id="stat-threats">0</h3>
+            <p>Threats Identified</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon safe">🛡️</div>
+          <div class="stat-info">
+            <h3 id="stat-safe">0</h3>
+            <p>Safe Elements Scanned</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Core Modules Action Cards -->
+      <div class="modules-grid">
+        <div class="module-card" onclick="switchTab('url-scanner')">
+          <div class="module-header">
+            <span class="icon">🔗</span>
+            <h3>URL & Link Inspector</h3>
+          </div>
+          <p>Scan links for non-HTTPS connections, raw IP addresses, typosquatting domains, long path strings, and suspicious keywords.</p>
+          <button class="btn btn-primary">Open Link Scanner &rarr;</button>
+        </div>
+
+        <div class="module-card" onclick="switchTab('msg-scanner')">
+          <div class="module-header">
+            <span class="icon">💬</span>
+            <h3>Message & Text Inspector</h3>
+          </div>
+          <p>Inspect SMS, emails, WhatsApp messages, and DMs for social engineering, artificial urgency, OTP requests, and fake bank alerts.</p>
+          <button class="btn btn-primary">Open Message Scanner &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: URL SCANNER -->
+    <section id="tab-url-scanner" class="tab-content">
+      <div class="card">
+        <h2>🔗 URL Security Inspector</h2>
+        <p class="subtitle">Paste any link to analyze structure, protocol, domain integrity, and URL parameters.</p>
+        
+        <form onsubmit="handleURLScan(event)" class="scanner-form">
+          <div class="input-group">
+            <input type="text" id="url-input" placeholder="e.g., http://secure-login-example.com/verify-account" required />
+            <button type="submit" class="btn btn-primary">Scan Link</button>
+          </div>
+        </form>
+
+        <!-- Scanning State Indicator -->
+        <div id="url-loader" class="loader-box hidden">
+          <div class="spinner"></div>
+          <p>Analyzing link parameters, SSL headers, and domain traits...</p>
+        </div>
+
+        <!-- URL Result Card -->
+        <div id="url-result" class="result-box hidden"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: MESSAGE SCANNER -->
+    <section id="tab-msg-scanner" class="tab-content">
+      <div class="card">
+        <h2>💬 Message & Content Inspector</h2>
+        <p class="subtitle">Analyze emails, SMS, or social media messages for social engineering threats.</p>
+        
+        <form onsubmit="handleMessageScan(event)" class="scanner-form">
+          <div class="input-group flex-col">
+            <textarea id="msg-input" rows="5" placeholder="Paste the message content here (e.g. URGENT! Your account will be suspended in 2 hours...)" required></textarea>
+            <button type="submit" class="btn btn-primary btn-block">Scan Message Text</button>
+          </div>
+        </form>
+
+        <!-- Scanning State Indicator -->
+        <div id="msg-loader" class="loader-box hidden">
+          <div class="spinner"></div>
+          <p>Parsing sentiment, urgency triggers, keyphrases, and payload requests...</p>
+        </div>
+
+        <!-- Message Result Card -->
+        <div id="msg-result" class="result-box hidden"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: SCAN HISTORY -->
+    <section id="tab-history" class="tab-content">
+      <div class="card">
+        <div class="card-header-flex">
+          <div>
+            <h2>📜 Recent Scan History</h2>
+            <p class="subtitle">Stored locally in your browser memory.</p>
+          </div>
+          <button class="btn btn-danger-outline" onclick="clearHistory()">Clear History</button>
+        </div>
+
+        <div class="table-responsive">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Content Preview</th>
+                <th>Risk Score</th>
+                <th>Threat Level</th>
+                <th>Timestamp</th>
+              </tr>
+            </thead>
+            <tbody id="history-tbody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: SAFETY TIPS -->
+    <section id="tab-tips" class="tab-content">
+      <div class="card">
+        <h2>💡 Practical Cybersecurity Guidelines</h2>
+        <p class="subtitle">Best practices to safeguard your digital credentials against social engineering.</p>
+        
+        <div class="tips-grid">
+          <div class="tip-card">
+            <span class="tip-icon">🔑</span>
+            <h4>Never Share Sensitive Keys</h4>
+            <p>Legitimate organizations, banks, and IT departments will never ask for your passwords, PINs, or One-Time Passwords (OTPs).</p>
+          </div>
+          <div class="tip-card">
+            <span class="tip-icon">🌐</span>
+            <h4>Verify Domain Names</h4>
+            <p>Always inspect the address bar carefully. Look out for subtle misspellings (e.g., <code>micros0ft.com</code> instead of <code>microsoft.com</code>).</p>
+          </div>
+          <div class="tip-card">
+            <span class="tip-icon">🔒</span>
+            <h4>Check Web Protocols</h4>
+            <p>Ensure sensitive login pages run on secure HTTPS. However, remember HTTPS alone does not guarantee a site is safe.</p>
+          </div>
+          <div class="tip-card">
+            <span class="tip-icon">⏳</span>
+            <h4>Beware of Artificial Urgency</h4>
+            <p>Phishing campaigns rely heavily on panic ("Account suspended in 10 minutes!"). Take a breath and verify independently.</p>
+          </div>
+          <div class="tip-card">
+            <span class="tip-icon">📞</span>
+            <h4>Out-of-Band Verification</h4>
+            <p>If you receive a suspicious alert from a service, open a separate browser tab and visit their official website directly.</p>
+          </div>
+          <div class="tip-card">
+            <span class="tip-icon">🔗</span>
+            <h4>Unmask Shortened Links</h4>
+            <p>Use link expansion services or inspectors before clicking shortened URLs like <code>bit.ly</code> or <code>tinyurl.com</code> sent by unknown contacts.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p><strong>PhishGuard AI</strong> – Educational Hackathon Prototype</p>
+      <p class="disclaimer">⚠️ Disclaimer: PhishGuard AI provides an educational rule-based heuristic risk assessment and should not replace professional enterprise cybersecurity software.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
